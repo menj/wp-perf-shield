@@ -1488,13 +1488,23 @@ class WPS_Blocker {
 
     private static function zip_entry_is_wp_perf_shield_indicator_file( string $entry ): bool {
         $entry = strtolower( str_replace( '\\', '/', $entry ) );
+        // 1.4.167: every file of the plugin that names a malware indicator. The list stopped at six while
+        // ten files carried indicator strings, so the plugin's own release zip was refused by its own upload
+        // guard on a site that already ran it. tests/test-self-package.php builds the real package and fails
+        // when a file is missing from this list.
         $indicator_files = [
             'wp-perf-shield/wp-perf-shield.php',
             'wp-perf-shield/includes/class-admin.php',
+            'wp-perf-shield/includes/class-admin-diagnostics.php',
+            'wp-perf-shield/includes/class-admin-hardening.php',
+            'wp-perf-shield/includes/class-admin-remediation.php',
             'wp-perf-shield/includes/class-blocker.php',
             'wp-perf-shield/includes/class-forensics.php',
             'wp-perf-shield/includes/class-hardening.php',
+            'wp-perf-shield/includes/class-remediation-controller.php',
             'wp-perf-shield/includes/class-scanner.php',
+            'wp-perf-shield/includes/class-wps-indicators.php',
+            'wp-perf-shield/includes/class-wps-utils.php',
         ];
 
         return in_array( $entry, $indicator_files, true );

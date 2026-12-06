@@ -1,5 +1,14 @@
 # WP Perf Shield changelog
 
+## 1.4.167
+
+**The plugin refused its own release zip.** Found while checking the 1.4.166 package: the upload guard (`inspect_zip_for_malware`) rejected it on `class-admin-diagnostics.php` ("known malware indicators", `native-render-toolkit`). The source names indicators on purpose, so the guard exempts a closed list of the plugin's own files when the archive is the genuine package (`wp-perf-shield/` root, the real main file, `Plugin Name: WP Perf Shield` and `WPS_VERSION`). The list had six entries; ten files carry indicator strings. A site already running the plugin could not update by uploading the zip, and the previous releases have the same gap.
+- **Fix:** `zip_entry_is_wp_perf_shield_indicator_file()` now lists all twelve files that carry indicators (adds `class-admin-diagnostics`, `class-admin-hardening`, `class-admin-remediation`, `class-remediation-controller`, `class-wps-indicators`, `class-wps-utils`).
+- **Still narrow:** an unknown extra PHP file in the package, the same files under another folder name, a package without the real main file, and a lone file named like the plugin's own are all still inspected and refused (tested).
+- **Cannot be fixed from here:** an installed older release runs its own, shorter list, so the first update to this release has to go by SFTP, or with the plugin deactivated. After that, uploading works.
+
+Tests: `test-self-package.php` (8) builds the package from the repository's real files, runs the real inspector, and fails if any file carrying an indicator is missing from the list; it fails on the old list. Registered checks: 124.
+
 ## 1.4.166
 
 **From the operator's whole site (uploads.zip 498 MB, themes.zip, plugins.zip; read only, nothing run).** Result: one live backdoor, 12 decoy themes with 14 shells, 5 blank PHP stubs; the 28 installed plugins are the expected set and none carries malware.

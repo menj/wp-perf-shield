@@ -59,6 +59,12 @@ Behavioural findings are observations and are never auto-remediated - only conte
 
 *(Corrected in 1.4.48: this paragraph previously went on to say that a tamper guard would restore the plugin if something removed it. That guard was withdrawn in 1.4.15, and is written up at the top of this file. 1.4.44 corrected the same claim in `readme.txt` and `doc/readme.md` and missed this copy, so the promise stood for four further releases. WP Perf Shield does not restore itself, and malware that disables it succeeds silently.)*
 
+## 1.4.167
+
+**The plugin can be updated by uploading its zip again.** The upload guard exempts the plugin's own files when the archive is the genuine package, because the source names malware indicators on purpose. The exemption listed six files while ten carried indicator strings, so a site already running the plugin refused the release zip ("known malware indicators"). The list now covers all of them, and a test builds the real package and fails if a file is missed.
+
+**One manual step remains for sites on an older release:** their copy of the guard still has the short list, so the first update to 1.4.167 must be done by SFTP, or by deactivating the plugin before uploading the zip. Updates after that upload normally.
+
 ## 1.4.166
 
 **PHP hidden in pictures is found and removed.** A file named like a photo that starts with a valid image header and then carries PHP code is a program wearing a picture's name. The scan removes it, and an upload of one is refused (also inside a zip). A bare `<?php` in a picture with no recognisable code is reported for review. Empty PHP files and ones that only silence errors in uploads are removed. Nothing to configure.
